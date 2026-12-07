@@ -26,6 +26,9 @@ test('Sports Reference adapter classifies the five published URL patterns', () =
     ['/cbb/schools/le-moyne/men/2024-gamelogs.html', 'game_log'],
     ['/cbb/boxscores/2024-01-27-16-duke.html', 'box_score'],
     ['/cbb/boxscores/2024-02-03-18-north-carolina.html', 'box_score'],
+    // Older shapes the site still links and serves: no hour, and no host slug.
+    ['/cbb/boxscores/2022-11-08-purdue.html', 'box_score'],
+    ['/cbb/boxscores/2023-02-09-21-.html', 'box_score'],
   ]) assert.equal(adapter.classify(url(path)), pageType, path);
 });
 
@@ -55,7 +58,8 @@ test('Sports Reference adapter refuses other hosts, providers, queries, and unpu
   for (const path of [
     '/cbb/schools', '/cbb/schools/duke/men', '/cbb/schools/duke/women/', '/cbb/schools/duke/women/2024.html',
     '/cbb/schools/Duke/men/', '/cbb/schools/duke/men/24.html', '/cbb/coaches/mike-krzyzewski-1.html',
-    '/cbb/boxscores/', '/cbb/boxscores/2024-01-27-duke.html', '/cbb/seasons/men/2024.html', '/cbb//schools/duke/men/',
+    '/cbb/boxscores/', '/cbb/boxscores/2024-01-27.html', '/cbb/boxscores/2024-01-27-.html', '/cbb/boxscores/2024-01-27-16-Duke.html',
+    '/cbb/boxscores/2024-1-27-16-duke.html', '/cbb/boxscores/2024-01-27-16-duke-.html', '/cbb/seasons/men/2024.html', '/cbb//schools/duke/men/',
   ]) assert.throws(() => adapter.classify(url(path)), /is not a school index, school history, season, game log, or box score page/, path);
 });
 

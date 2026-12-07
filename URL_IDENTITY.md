@@ -17,6 +17,9 @@ Discovery validates every linked URL before canonicalization or queueing. Unsafe
 | `/cbb/schools/<slug>/men/<year>.html` | `season` |
 | `/cbb/schools/<slug>/men/<year>-gamelogs.html` | `game_log` |
 | `/cbb/boxscores/<date>-<hour>-<slug>.html` | `box_score` |
+| `/cbb/boxscores/<date>-<slug>.html`, `/cbb/boxscores/<date>-<hour>-.html` | `box_score` (older shapes, below) |
+
+Two older box-score shapes are still linked from game logs and served as ordinary box score pages: one without the hour (Purdue's first four 2022-23 home games, `2022-11-08-purdue.html`) and one with an empty slug (Texas A&M-Commerce, now East Texas A&M, as host in 2022-23, `2023-02-09-21-.html`). Until they were accepted they were the crawl's only rejected links, and they left nine 2023 seasons `in_progress` in `season_completeness`.
 
 It refuses the paths robots.txt disallows, `/cbb/boxscores/index.cgi` (with or without a query), `/cbb/req/`, `/cbb/short/` and `/cbb/nocdn/`, in `classify`, `canonicalize` and `schoolUrl`. Before each bulk run, fetch robots.txt and pass it to `unrefusedRobotsRules`; a non-empty result lists new `/cbb/` rules the adapter must learn before crawling.
 
