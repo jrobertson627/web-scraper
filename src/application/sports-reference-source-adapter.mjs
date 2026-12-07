@@ -26,7 +26,10 @@ const PAGE_PATTERNS = Object.freeze([
   ['school_history', new RegExp(`^/cbb/schools/${SLUG}/men/$`)],
   ['season', new RegExp(`^/cbb/schools/${SLUG}/men/\\d{4}\\.html$`)],
   ['game_log', new RegExp(`^/cbb/schools/${SLUG}/men/\\d{4}-gamelogs\\.html$`)],
-  ['box_score', new RegExp(`^/cbb/boxscores/\\d{4}-\\d{2}-\\d{2}-\\d{2}-${SLUG}\\.html$`)],
+  // <date>-<hour>-<home slug>.html, plus two older shapes the site still links and
+  // serves: no hour (2022-11-08-purdue.html), and an hour with no slug for a host
+  // that had no school page then (2023-02-09-21-.html). See URL_IDENTITY.md.
+  ['box_score', new RegExp(`^/cbb/boxscores/\\d{4}-\\d{2}-\\d{2}-(?:\\d{2}-(?:${SLUG})?|${SLUG})\\.html$`)],
 ]);
 const SCHOOL_PAGE = new RegExp(`^(/cbb/schools/${SLUG}/men/)(?:\\d{4}(?:-gamelogs)?\\.html)?$`);
 
